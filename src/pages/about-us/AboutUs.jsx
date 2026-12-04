@@ -24,10 +24,6 @@ const AboutUs = () => {
       value: "4-person",
     },
     {
-      label: "Clients",
-      value: "10+ happy clients",
-    },
-    {
       label: "Client Model",
       value: "Direct, frontfoot collaboration",
     },
@@ -171,7 +167,7 @@ const AboutUs = () => {
           <h2 className="text-xl sm:text-2xl font-semibold text-[#F5F5F3] mb-8 tracking-tight">
             Company facts
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {companyFacts.map((fact) => (
               <div key={fact.label} className="space-y-1.5">
                 <p className="text-xs font-mono uppercase tracking-wider text-[#777777]">
