@@ -139,8 +139,11 @@ const Home = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <h2 className="text-3xl sm:text-5xl font-semibold text-[#F5F5F3] tracking-tight">
-                Selected work from production.
+                Businesses we've worked with.
               </h2>
+              <p className="text-sm sm:text-base text-[#A6A6A6] mt-2">
+                Trusted by 10+ happy clients across e-commerce, custom ERPs, mobile apps, and automation.
+              </p>
             </div>
             <div className="flex items-center gap-3">
               <div className="inline-flex items-center p-1 rounded-full bg-[#181818] border border-[#303030] text-xs">
