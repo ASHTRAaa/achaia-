@@ -1,0 +1,21 @@
+name = "achaia-agent-worker"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+workers_dev = true
+
+[vars]
+GROQ_MODEL = "openai/gpt-oss-120b"
+GROQ_REASONING_EFFORT = "low"
+GOOGLE_SHEET_RANGE = "Leads!A:K"
+CALCOM_API_BASE = "https://api.cal.com/v2"
+ALLOWED_ORIGINS = "https://www.achaialabs.tech,https://achaialabs.tech,http://localhost:5173,http://127.0.0.1:5173"
+PUBLIC_CALENDAR_URL = "https://cal.com/achaia-labs-h8gi6n/30min"
+
+# Secrets (set locally in worker/.dev.vars, or in production via `wrangler secret put`):
+# - GROQ_API_KEY
+# - CALCOM_API_KEY
+# - CALCOM_EVENT_TYPE_ID
+# - GOOGLE_SERVICE_ACCOUNT_EMAIL
+# - GOOGLE_PRIVATE_KEY
+# - GOOGLE_SHEET_ID
+# - SESSION_SIGNING_SECRET
