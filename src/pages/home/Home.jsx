@@ -134,7 +134,7 @@ const Home = () => {
       <ScrollShowcase />
 
       {/* ── SECTION 3: SELECTED REAL CLIENT WORK ── */}
-      <section className="py-24 md:py-32 border-t border-[#262626] bg-[#111111]">
+      <section className="py-24 md:py-32 border-t border-[#262626] bg-[#111111] overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-margin-desktop">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>

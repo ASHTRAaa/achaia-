@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion as Motion, useReducedMotion } from "framer-motion";
 import Logo from "../../assets/logo.svg?react";
 
 const servicesList = [
@@ -30,17 +31,21 @@ const servicesList = [
 ];
 
 const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const [menuPath, setMenuPath] = useState(null);
+  const [servicesPath, setServicesPath] = useState(null);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const servicesDropdownRef = useRef(null);
   const location = useLocation();
 
-  // Close menus on route change
-  useEffect(() => {
-    setMenuOpen(false);
-    setServicesOpen(false);
-  }, [location.pathname]);
+  const menuOpen = menuPath === location.pathname;
+  const servicesOpen = servicesPath === location.pathname;
+  const setMenuOpen = (open) => {
+    setMenuPath(open ? location.pathname : null);
+    if (!open) setMobileServicesOpen(false);
+  };
+  const setServicesOpen = (open) => setServicesPath(open ? location.pathname : null);
 
   // Handle scroll state for compact sticky header
   useEffect(() => {
@@ -56,35 +61,45 @@ const Navbar = () => {
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (servicesDropdownRef.current && !servicesDropdownRef.current.contains(e.target)) {
-        setServicesOpen(false);
+        setServicesPath(null);
       }
     };
     document.addEventListener("pointerdown", handleClickOutside);
     return () => document.removeEventListener("pointerdown", handleClickOutside);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll and listen for Escape when mobile menu is open
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    if (!menuOpen) {
       document.body.style.overflow = "";
+      return;
     }
+
+    document.body.style.overflow = "hidden";
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setMenuPath(null);
+        setMobileServicesOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleEscape);
     };
   }, [menuOpen]);
 
   const isServicesActive = location.pathname.startsWith("/services");
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-[#111111]/95 backdrop-blur-md border-b border-[#303030] shadow-lg py-3.5"
-          : "bg-[#111111]/80 backdrop-blur-sm border-b border-[#262626] py-4 sm:py-5"
-      }`}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          scrolled
+            ? "bg-[#111111]/95 backdrop-blur-md border-b border-[#303030] shadow-lg py-3.5"
+            : "bg-[#111111]/80 backdrop-blur-sm border-b border-[#262626] py-4 sm:py-5"
+        }`}
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-margin-desktop flex items-center justify-between">
         {/* Logo */}
         <Link
@@ -210,9 +225,12 @@ const Navbar = () => {
 
           {/* Mobile Hamburger Button */}
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden text-[#F5F5F3] p-2 rounded-lg hover:bg-[#181818] transition-colors"
-            aria-label="Toggle navigation menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
           >
             <span className="material-symbols-outlined text-2xl">
               {menuOpen ? "close" : "menu"}
@@ -220,85 +238,186 @@ const Navbar = () => {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile Drawer */}
+    {/* Slide-in Right Navigation Drawer rendered outside <header> */}
+    <AnimatePresence>
       {menuOpen && (
-        <div className="fixed inset-x-0 top-[60px] sm:top-[70px] bottom-0 bg-[#111111] z-40 md:hidden overflow-y-auto border-t border-[#303030] px-6 py-6 flex flex-col justify-between">
-          <div className="space-y-6">
-            <div className="border-b border-[#262626] pb-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#777777] mb-3">Services</p>
-              <div className="space-y-2">
-                <Link
-                  to="/services"
-                  className="block text-sm font-semibold text-[#F5F5F3] hover:text-[#315EFB]"
+        <div className="fixed inset-0 z-[70] md:hidden">
+          <Motion.div
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setMenuOpen(false)}
+            className="absolute inset-0 bg-black/65 backdrop-blur-sm"
+            aria-hidden="true"
+          />
+
+          <Motion.nav
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
+            transition={{ type: "spring", stiffness: 360, damping: 32 }}
+            className="absolute top-0 right-0 bottom-0 w-[min(80vw,310px)] h-[100dvh] bg-[#141417] border-l border-[#2A2A32] shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between overflow-y-auto overscroll-y-contain"
+          >
+            <div>
+              <div className="px-5 py-4 border-b border-[#26262C] flex items-center justify-between">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#8A8A96]">
+                  Menu
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="p-2 -mr-1.5 rounded-xl text-[#A6A6A6] hover:text-white hover:bg-[#222228] transition-colors"
                 >
-                  All Services Overview →
-                </Link>
-                {servicesList.map((item) => (
-                  <Link
-                    key={item.href}
-                    to={item.href}
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#181818] text-[#A6A6A6] hover:text-[#F5F5F3]"
+                  <span className="material-symbols-outlined text-xl">close</span>
+                </button>
+              </div>
+
+              <div className="px-4 py-4 space-y-1">
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileServicesOpen((v) => !v)}
+                    aria-expanded={mobileServicesOpen}
+                    aria-controls="mobile-services-submenu"
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-base font-medium transition-colors ${
+                      isServicesActive
+                        ? "text-[#315EFB] font-semibold bg-[#1B1F30]/60"
+                        : "text-[#F5F5F3] hover:bg-[#1E1E24]"
+                    }`}
                   >
-                    <span className="material-symbols-outlined text-[#315EFB] text-lg">
-                      {item.icon}
+                    <span>Services</span>
+                    <span
+                      className={`material-symbols-outlined text-lg transition-transform duration-200 ${
+                        mobileServicesOpen ? "rotate-180 text-[#315EFB]" : "text-[#8A8A96]"
+                      }`}
+                    >
+                      keyboard_arrow_down
                     </span>
-                    <span className="text-sm font-medium">{item.name}</span>
-                  </Link>
-                ))}
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {mobileServicesOpen && (
+                      <Motion.div
+                        id="mobile-services-submenu"
+                        initial={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        animate={prefersReducedMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                        exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-1 ml-2 pl-3 border-l border-[#2A2A34] space-y-1 pb-2">
+                          <Link
+                            to="/services"
+                            onClick={() => setMenuOpen(false)}
+                            className="block px-2.5 py-2 rounded-lg text-xs font-semibold text-[#6B8FFF] hover:bg-[#1E1E24]"
+                          >
+                            All Services Overview →
+                          </Link>
+                          {servicesList.map((item) => (
+                            <Link
+                              key={item.href}
+                              to={item.href}
+                              onClick={() => setMenuOpen(false)}
+                              className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm text-[#B8B8C2] hover:text-white hover:bg-[#1E1E24] transition-colors"
+                            >
+                              <span className="material-symbols-outlined text-[#315EFB] text-base shrink-0">
+                                {item.icon}
+                              </span>
+                              <span className="truncate">{item.name}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </Motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <NavLink
+                  to="/work"
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `block px-3 py-2.5 rounded-xl text-base font-medium transition-colors ${
+                      isActive
+                        ? "text-[#F5F5F3] font-semibold bg-[#1E1E24]"
+                        : "text-[#C8C8D0] hover:text-white hover:bg-[#1E1E24]"
+                    }`
+                  }
+                >
+                  Work
+                </NavLink>
+
+                <NavLink
+                  to="/about"
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `block px-3 py-2.5 rounded-xl text-base font-medium transition-colors ${
+                      isActive
+                        ? "text-[#F5F5F3] font-semibold bg-[#1E1E24]"
+                        : "text-[#C8C8D0] hover:text-white hover:bg-[#1E1E24]"
+                    }`
+                  }
+                >
+                  About
+                </NavLink>
+
+                <NavLink
+                  to="/contact"
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `block px-3 py-2.5 rounded-xl text-base font-medium transition-colors ${
+                      isActive
+                        ? "text-[#F5F5F3] font-semibold bg-[#1E1E24]"
+                        : "text-[#C8C8D0] hover:text-white hover:bg-[#1E1E24]"
+                    }`
+                  }
+                >
+                  Contact & Inquiries
+                </NavLink>
+
+                <div className="pt-3 mt-2 border-t border-[#26262C]">
+                  <NavLink
+                    to="/cyp"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-colors ${
+                        isActive
+                          ? "text-[#6B8FFF] bg-[#1B1F30]/60 font-semibold"
+                          : "text-[#8A92A6] hover:text-[#6B8FFF] hover:bg-[#1E1E24]"
+                      }`
+                    }
+                  >
+                    <span>Project Estimator</span>
+                    <span className="material-symbols-outlined text-sm text-[#315EFB]">
+                      calculate
+                    </span>
+                  </NavLink>
+                </div>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <Link
-                to="/work"
-                className="block text-lg font-semibold text-[#F5F5F3] hover:text-[#315EFB]"
-              >
-                Work & Case Studies
-              </Link>
-              <Link
-                to="/about"
-                className="block text-lg font-semibold text-[#F5F5F3] hover:text-[#315EFB]"
-              >
-                About Achaia Labs
-              </Link>
+            <div className="p-5 border-t border-[#26262C]">
               <Link
                 to="/contact"
-                className="block text-lg font-semibold text-[#F5F5F3] hover:text-[#315EFB]"
+                onClick={() => setMenuOpen(false)}
+                className="w-full flex items-center justify-center gap-2 bg-[#315EFB] hover:bg-[#254EDB] text-white font-semibold py-3 rounded-full text-sm transition-colors"
               >
-                Contact & Inquiries
-              </Link>
-              <Link
-                to="/cyp"
-                className="block text-sm font-medium text-[#777777] hover:text-[#315EFB]"
-              >
-                Project Estimator
-              </Link>
-              <Link
-                to="/products"
-                className="block text-sm font-medium text-[#777777] hover:text-[#315EFB]"
-              >
-                In-House Products
+                <span>Discuss a Project</span>
+                <span className="material-symbols-outlined text-sm">arrow_forward</span>
               </Link>
             </div>
-          </div>
-
-          <div className="pt-8 border-t border-[#262626] space-y-4">
-            <Link
-              to="/contact"
-              className="w-full flex items-center justify-center gap-2 bg-[#315EFB] hover:bg-[#254EDB] text-white font-semibold py-3.5 rounded-full text-sm"
-            >
-              <span>Discuss a Project</span>
-              <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </Link>
-            <div className="text-xs text-[#777777] text-center space-y-1">
-              <p>contact@achaialabs.tech</p>
-              <p>+91 6202589421 / +91 7633831340</p>
-            </div>
-          </div>
+          </Motion.nav>
         </div>
       )}
-    </header>
+    </AnimatePresence>
+    </>
   );
 };
 

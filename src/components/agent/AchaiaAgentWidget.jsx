@@ -635,13 +635,13 @@ const AchaiaAgentWidget = () => {
   const hasStartedChat = messages.length > 1;
 
   return (
-    <div ref={widgetRef} className="fixed bottom-5 right-5 z-50 font-sans">
+    <div ref={widgetRef} className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 font-sans">
       {/* ── Expanded Chat Panel ── */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="Achaia Labs AI Assistant"
-          className="mb-3 w-[380px] sm:w-[410px] max-w-[calc(100vw-24px)] h-[580px] max-h-[calc(100vh-105px)] rounded-3xl bg-[#141417] border border-[#2E2E36] shadow-[0_24px_70px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden text-[#F5F5F3]"
+          className="mb-3 w-[380px] sm:w-[410px] max-w-[calc(100vw-24px)] h-[min(560px,calc(100dvh-96px))] sm:h-[580px] sm:max-h-[calc(100vh-105px)] rounded-3xl bg-[#141417] border border-[#2E2E36] shadow-[0_24px_70px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden text-[#F5F5F3]"
         >
           {/* Header */}
           <div className="px-5 py-4 bg-[#19191E] border-b border-[#2A2A32] flex items-center justify-between gap-3 shrink-0">
@@ -939,7 +939,7 @@ const AchaiaAgentWidget = () => {
       )}
 
       {/* ── Floating Launcher & Emerging Teaser Callout ── */}
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-end gap-2 sm:gap-3">
         <AnimatePresence>
           {!isOpen && teaserReady && !teaserDismissed && !hasStartedChat && (
             <Motion.div
@@ -961,7 +961,7 @@ const AchaiaAgentWidget = () => {
               }
               transition={{ type: "spring", stiffness: 320, damping: 24 }}
               style={{ transformOrigin: "right center" }}
-              className="relative max-w-[228px] sm:max-w-[254px] rounded-2xl bg-[#16161B]/95 backdrop-blur-md border border-[#2F2F3B] shadow-[0_14px_38px_rgba(0,0,0,0.65)] pl-3.5 pr-7 py-2.5 text-[#F5F5F3]"
+              className="relative max-w-[205px] sm:max-w-[254px] rounded-2xl bg-[#16161B]/95 backdrop-blur-md border border-[#2F2F3B] shadow-[0_14px_38px_rgba(0,0,0,0.65)] pl-3.5 pr-7 py-2.5 text-[#F5F5F3]"
             >
               {/* Speech tail pointing toward the Lottie orb */}
               <span
