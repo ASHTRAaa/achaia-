@@ -80,19 +80,23 @@ const AGENT_TOOLS = [
     function: {
       name: "create_booking",
       description:
-        "Book a confirmed Cal.com slot after get_available_slots, with name, email, and explicit user confirmation.",
+        "Book a confirmed Cal.com slot after get_available_slots, with name, email, phone number, and explicit user confirmation.",
       parameters: {
         type: "object",
         properties: {
           start: { type: "string", description: "Exact ISO start from get_available_slots" },
           name: { type: "string" },
           email: { type: "string" },
+          phone: {
+            type: "string",
+            description: "Attendee phone number (with country code if available, e.g. +91 9876543210)",
+          },
           timeZone: { type: "string" },
           company: { type: "string" },
           serviceVertical: { type: "string" },
           proposalSummary: { type: "string" },
         },
-        required: ["start", "name", "email", "timeZone"],
+        required: ["start", "name", "email", "phone", "timeZone"],
       },
     },
   },
@@ -583,6 +587,7 @@ export async function runAgentConversationTurn(params: {
         const candidateLead = mergeLeadDetails(state.lead, {
           name: typeof argsObj.name === "string" ? argsObj.name : undefined,
           email: typeof argsObj.email === "string" ? argsObj.email : undefined,
+          phone: typeof argsObj.phone === "string" ? argsObj.phone : undefined,
           company: typeof argsObj.company === "string" ? argsObj.company : undefined,
           serviceVertical:
             typeof argsObj.serviceVertical === "string"
@@ -602,6 +607,7 @@ export async function runAgentConversationTurn(params: {
           requestedStart,
           name: candidateLead.name,
           email: candidateLead.email,
+          phone: candidateLead.phone,
           latestUserMessage: latestUserMsg,
           explicitSlotConfirmation: confirmBookingSlot,
         });
@@ -634,6 +640,7 @@ export async function runAgentConversationTurn(params: {
             start: requestedStart,
             name: candidateLead.name,
             email: candidateLead.email,
+            phone: candidateLead.phone,
             timeZone: candidateLead.timeZone || userTimeZone,
             company: candidateLead.company,
             serviceVertical: candidateLead.serviceVertical,

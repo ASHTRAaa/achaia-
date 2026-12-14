@@ -114,6 +114,15 @@ export function mergeLeadDetails(
 const EXPLICIT_CONFIRMATION_REGEX =
   /\b(yes|yeah|yep|confirm|confirmed|book\s*it|book\s*this|book\s*that|schedule\s*it|go\s*ahead|sounds\s*good|lock\s*it\s*in|please\s*book|proceed)\b/i;
 
+export function isValidPhoneNumber(phone?: string): boolean {
+  if (!phone) return false;
+  const trimmed = phone.trim();
+  if (trimmed.length < 7 || trimmed.length > 32) return false;
+  if (!/^[+\d\s().-]+$/.test(trimmed)) return false;
+  const digits = trimmed.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
+
 export interface BookingPermissionResult {
   allowed: boolean;
   reason?: string;
@@ -128,6 +137,7 @@ export function evaluateBookingPermission(params: {
   requestedStart: string;
   name?: string;
   email?: string;
+  phone?: string;
   latestUserMessage: string;
   explicitSlotConfirmation?: string;
 }): BookingPermissionResult {
@@ -136,6 +146,7 @@ export function evaluateBookingPermission(params: {
     requestedStart,
     name,
     email,
+    phone,
     latestUserMessage,
     explicitSlotConfirmation,
   } = params;
@@ -184,6 +195,13 @@ export function evaluateBookingPermission(params: {
     };
   }
 
+  if (!isValidPhoneNumber(phone)) {
+    return {
+      allowed: false,
+      reason: "A valid attendee phone number is required before creating a booking. Ask the visitor for their phone number (with country code).",
+    };
+  }
+
   const uiSlotConfirmed =
     Boolean(explicitSlotConfirmation) &&
     (() => {
@@ -200,7 +218,7 @@ export function evaluateBookingPermission(params: {
     return {
       allowed: false,
       reason:
-        "Explicit user confirmation is required before finalizing the booking. Recap the date/time, attendee name, email, and topic, and ask the visitor to confirm.",
+        "Explicit user confirmation is required before finalizing the booking. Recap the date/time, attendee name, email, phone number, and topic, and ask the visitor to confirm.",
     };
   }
 
