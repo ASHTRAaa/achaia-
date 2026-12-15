@@ -45,6 +45,7 @@ export interface BookingConfirmation {
   timeZone: string;
   attendeeName: string;
   attendeeEmail: string;
+  attendeePhone?: string;
   meetingUrl?: string;
   status: string;
 }

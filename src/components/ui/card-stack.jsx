@@ -81,9 +81,10 @@ export function CardStack({
   }, []);
 
   // Compute responsive card width and height
-  const responsiveCardWidth = Math.min(cardWidth, Math.max(300, containerWidth - 36));
-  const responsiveCardHeight = Math.round(
-    (responsiveCardWidth / cardWidth) * cardHeight
+  const responsiveCardWidth = Math.min(cardWidth, Math.max(250, containerWidth - 20));
+  const responsiveCardHeight = Math.max(
+    230,
+    Math.round((responsiveCardWidth / cardWidth) * cardHeight)
   );
 
   // keep active in bounds if items change

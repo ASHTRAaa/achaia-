@@ -79,7 +79,7 @@ const ScrollShowcase = ({
   heading = (
     <>
       We {" "}
-      <span className="underline decoration-[#315EFB] underline-offset-[12px] decoration-2 font-medium">
+      <span className="underline decoration-[#315EFB] underline-offset-[6px] sm:underline-offset-[12px] decoration-2 font-medium">
         <i>build Systems</i>
       </span>{" "}
       around the way your business works.
@@ -334,7 +334,7 @@ const ScrollShowcase = ({
         <div className="py-16 px-4 sm:px-6 max-w-3xl mx-auto space-y-12">
           {/* Header Area */}
           <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#F5F5F3] tracking-tight leading-tight mb-3">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F5F3] tracking-tight leading-snug mb-3">
               {heading}
             </h2>
             <p className="text-sm text-[#A6A6A6] leading-relaxed">
@@ -387,7 +387,7 @@ const ScrollShowcase = ({
                   />
                 </div>
 
-                <div className="pt-2 flex items-center justify-between">
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
                   <Link
                     to={item.href}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#315EFB] hover:underline"

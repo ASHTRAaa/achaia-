@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { AGENT_LIMITS } from "../../../shared/agent-contract.ts";
+import { isValidPhoneNumber } from "../agent/state.ts";
 
 export const chatMessageSchema = z.discriminatedUnion("role", [
   z.object({
@@ -76,9 +77,13 @@ export const createBookingToolSchema = z.object({
     .describe("Exact ISO-8601 start timestamp returned by get_available_slots"),
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(180),
+  phone: z
+    .string()
+    .trim()
+    .max(40)
+    .refine(isValidPhoneNumber, "Please provide a valid phone number (7-15 digits)."),
   timeZone: z.string().trim().min(2).max(64).default("Asia/Kolkata"),
   company: z.string().trim().max(140).optional(),
-  phone: z.string().trim().max(40).optional(),
   serviceVertical: z.string().trim().max(100).optional(),
   proposalSummary: z.string().trim().max(1000).optional(),
   budgetRange: z.string().trim().max(100).optional(),

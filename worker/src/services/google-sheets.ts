@@ -179,7 +179,9 @@ export async function appendLeadRecordToSheet(
       record.lead.budgetRange ? `Budget: ${record.lead.budgetRange}` : "",
       record.lead.timeline ? `Timeline: ${record.lead.timeline}` : "",
       record.booking
-        ? `Booked: ${record.booking.start} (${record.booking.timeZone}) [${record.booking.bookingId}]`
+        ? `Booked: ${record.booking.start} (${record.booking.timeZone}) [${record.booking.bookingId}]${
+            record.booking.meetingUrl ? ` | Link: ${record.booking.meetingUrl}` : ""
+          }`
         : "",
     ]
       .filter(Boolean)

@@ -288,12 +288,13 @@ const AchaiaAgentWidget = () => {
     },
   ]);
 
-  // Quick inline slot confirmation modal state when user clicks a slot without email/name yet
+  // Quick inline slot confirmation modal state when user clicks a slot without details yet
   const [pendingSlot, setPendingSlot] = useState(null);
   const [slotTimeZone, setSlotTimeZone] = useState(() => getVisitorTimeZone());
   const [confirmForm, setConfirmForm] = useState({
     name: "",
     email: "",
+    phone: "",
     proposalSummary: "",
   });
 
@@ -587,9 +588,9 @@ const AchaiaAgentWidget = () => {
     if (isStreaming || agentState?.booking) return;
 
     const existingLead = agentState?.lead || {};
-    if (existingLead.name && existingLead.email) {
+    if (existingLead.name && existingLead.email && existingLead.phone) {
       sendMessage(
-        `Yes, please confirm and book the ${slot.label || slot.start} (${slotTimeZone}) slot under ${existingLead.name} (${existingLead.email}).`,
+        `Yes, please confirm and book the ${slot.label || slot.start} (${slotTimeZone}) slot under ${existingLead.name} (${existingLead.email}, Phone: ${existingLead.phone}).`,
         { confirmBookingSlot: slot.start }
       );
       return;
@@ -598,6 +599,7 @@ const AchaiaAgentWidget = () => {
     setConfirmForm({
       name: existingLead.name || "",
       email: existingLead.email || "",
+      phone: existingLead.phone || "",
       proposalSummary: existingLead.proposalSummary || "",
     });
     setPendingSlot(slot);
@@ -605,16 +607,27 @@ const AchaiaAgentWidget = () => {
 
   const submitSlotConfirmation = (e) => {
     e.preventDefault();
-    if (!pendingSlot || !confirmForm.name.trim() || !confirmForm.email.trim()) {
+    const trimmedName = confirmForm.name.trim();
+    const trimmedEmail = confirmForm.email.trim();
+    const trimmedPhone = confirmForm.phone.trim();
+    const phoneDigits = trimmedPhone.replace(/\D/g, "");
+
+    if (!pendingSlot || !trimmedName || !trimmedEmail || !trimmedPhone) {
       return;
     }
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setErrorMsg("Please enter a valid phone number (7-15 digits, e.g. +91 98765 43210).");
+      return;
+    }
+
     const chosen = pendingSlot;
+    setErrorMsg(null);
     setPendingSlot(null);
     const topicPart = confirmForm.proposalSummary.trim()
       ? ` Project summary: ${confirmForm.proposalSummary.trim()}.`
       : "";
     sendMessage(
-      `Yes, please confirm and book the ${chosen.label || chosen.start} (${slotTimeZone}) discovery call for ${confirmForm.name.trim()} (${confirmForm.email.trim()}).${topicPart}`,
+      `Yes, please confirm and book the ${chosen.label || chosen.start} (${slotTimeZone}) discovery call for ${trimmedName} (${trimmedEmail}, Phone: ${trimmedPhone}).${topicPart}`,
       { confirmBookingSlot: chosen.start }
     );
   };
@@ -622,13 +635,13 @@ const AchaiaAgentWidget = () => {
   const hasStartedChat = messages.length > 1;
 
   return (
-    <div ref={widgetRef} className="fixed bottom-5 right-5 z-50 font-sans">
+    <div ref={widgetRef} className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 font-sans">
       {/* ── Expanded Chat Panel ── */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="Achaia Labs AI Assistant"
-          className="mb-3 w-[380px] sm:w-[410px] max-w-[calc(100vw-24px)] h-[580px] max-h-[calc(100vh-105px)] rounded-3xl bg-[#141417] border border-[#2E2E36] shadow-[0_24px_70px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden text-[#F5F5F3]"
+          className="mb-3 w-[380px] sm:w-[410px] max-w-[calc(100vw-24px)] h-[min(560px,calc(100dvh-96px))] sm:h-[580px] sm:max-h-[calc(100vh-105px)] rounded-3xl bg-[#141417] border border-[#2E2E36] shadow-[0_24px_70px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden text-[#F5F5F3]"
         >
           {/* Header */}
           <div className="px-5 py-4 bg-[#19191E] border-b border-[#2A2A32] flex items-center justify-between gap-3 shrink-0">
@@ -752,7 +765,8 @@ const AchaiaAgentWidget = () => {
                       ({msg.booking.timeZone})
                     </p>
                     <p className="text-[11px] text-[#A6A6B2]">
-                      Invite sent to {msg.booking.attendeeEmail} • ID #{msg.booking.bookingId}
+                      Invite sent to {msg.booking.attendeeEmail}
+                      {msg.booking.attendeePhone ? ` • ${msg.booking.attendeePhone}` : ""} • ID #{msg.booking.bookingId}
                     </p>
                     {msg.booking.meetingUrl && (
                       <a
@@ -805,6 +819,17 @@ const AchaiaAgentWidget = () => {
                   value={confirmForm.email}
                   onChange={(e) =>
                     setConfirmForm((p) => ({ ...p, email: e.target.value }))
+                  }
+                  className="w-full px-3 py-2 rounded-xl bg-[#121216] border border-[#2E2E38] text-xs text-white placeholder-[#6B6B76] focus:outline-none focus:border-[#315EFB]"
+                />
+                <input
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  placeholder="Phone number (e.g. +91 98765 43210)"
+                  value={confirmForm.phone}
+                  onChange={(e) =>
+                    setConfirmForm((p) => ({ ...p, phone: e.target.value }))
                   }
                   className="w-full px-3 py-2 rounded-xl bg-[#121216] border border-[#2E2E38] text-xs text-white placeholder-[#6B6B76] focus:outline-none focus:border-[#315EFB]"
                 />
@@ -914,7 +939,7 @@ const AchaiaAgentWidget = () => {
       )}
 
       {/* ── Floating Launcher & Emerging Teaser Callout ── */}
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-end gap-2 sm:gap-3">
         <AnimatePresence>
           {!isOpen && teaserReady && !teaserDismissed && !hasStartedChat && (
             <Motion.div
@@ -936,7 +961,7 @@ const AchaiaAgentWidget = () => {
               }
               transition={{ type: "spring", stiffness: 320, damping: 24 }}
               style={{ transformOrigin: "right center" }}
-              className="relative max-w-[228px] sm:max-w-[254px] rounded-2xl bg-[#16161B]/95 backdrop-blur-md border border-[#2F2F3B] shadow-[0_14px_38px_rgba(0,0,0,0.65)] pl-3.5 pr-7 py-2.5 text-[#F5F5F3]"
+              className="relative max-w-[205px] sm:max-w-[254px] rounded-2xl bg-[#16161B]/95 backdrop-blur-md border border-[#2F2F3B] shadow-[0_14px_38px_rgba(0,0,0,0.65)] pl-3.5 pr-7 py-2.5 text-[#F5F5F3]"
             >
               {/* Speech tail pointing toward the Lottie orb */}
               <span

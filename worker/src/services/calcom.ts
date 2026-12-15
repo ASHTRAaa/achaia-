@@ -15,10 +15,17 @@ export interface CreateBookingInput {
   start: string;
   name: string;
   email: string;
+  phone?: string;
   timeZone: string;
   company?: string;
   serviceVertical?: string;
   proposalSummary?: string;
+}
+
+function toE164IfValid(phone?: string): string | undefined {
+  if (!phone) return undefined;
+  const compact = phone.trim().replace(/[\s().-]+/g, "");
+  return /^\+[1-9]\d{6,14}$/.test(compact) ? compact : undefined;
 }
 
 export function normalizeCalTimeZone(tz: string): string {
@@ -211,9 +218,12 @@ export async function createCalcomBooking(
   const metadata: Record<string, string> = {
     source: "achaia-web-agent",
   };
+  if (input.phone) metadata.phone = input.phone.trim().slice(0, 40);
   if (input.company) metadata.company = input.company.slice(0, 120);
   if (input.serviceVertical) metadata.serviceVertical = input.serviceVertical.slice(0, 100);
   if (input.proposalSummary) metadata.proposalSummary = input.proposalSummary.slice(0, 450);
+
+  const attendeePhoneNumber = toE164IfValid(input.phone);
 
   const res = await fetchFn(`${baseUrl}/bookings`, {
     method: "POST",
@@ -228,6 +238,7 @@ export async function createCalcomBooking(
       attendee: {
         name: input.name,
         email: input.email,
+        ...(attendeePhoneNumber ? { phoneNumber: attendeePhoneNumber } : {}),
         timeZone,
         language: "en",
       },
@@ -264,6 +275,7 @@ export async function createCalcomBooking(
     timeZone,
     attendeeName: input.name,
     attendeeEmail: input.email,
+    attendeePhone: input.phone?.trim() || undefined,
     meetingUrl: payload.data.meetingUrl,
     status: payload.data.status || "accepted",
   };

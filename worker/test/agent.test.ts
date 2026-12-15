@@ -117,11 +117,31 @@ describe("State Signing & Deterministic Booking Permissions", () => {
     });
     assert.equal(unconfirmed.allowed, false);
 
+    const missingPhone = evaluateBookingPermission({
+      state,
+      requestedStart: "2026-12-05T10:00:00.000Z",
+      name: "Rohan Das",
+      email: "rohan@acme.io",
+      latestUserMessage: "Yes, please confirm that 10:00 slot.",
+    });
+    assert.equal(missingPhone.allowed, false);
+
+    const invalidPhone = evaluateBookingPermission({
+      state,
+      requestedStart: "2026-12-05T10:00:00.000Z",
+      name: "Rohan Das",
+      email: "rohan@acme.io",
+      phone: "123",
+      latestUserMessage: "Yes, please confirm that 10:00 slot.",
+    });
+    assert.equal(invalidPhone.allowed, false);
+
     const confirmed = evaluateBookingPermission({
       state,
       requestedStart: "2026-12-05T10:00:00.000Z",
       name: "Rohan Das",
       email: "rohan@acme.io",
+      phone: "+91 98765 43210",
       latestUserMessage: "Yes, please confirm that 10:00 slot.",
     });
     assert.equal(confirmed.allowed, true);
@@ -216,6 +236,7 @@ describe("Hono Worker API Integration (Groq + Cal.com + Google Sheets)", () => {
 
     let groqCallCount = 0;
     const sheetRowsAppended: unknown[][] = [];
+    const calcomBookingsSent: Array<Record<string, any>> = [];
 
     const mockFetch: typeof fetch = async (input, init) => {
       const url = typeof input === "string" ? input : input.toString();
@@ -310,6 +331,7 @@ describe("Hono Worker API Integration (Groq + Cal.com + Google Sheets)", () => {
                             start: "2026-12-05T10:00:00.000Z",
                             name: "Rohan Das",
                             email: "rohan@acme.io",
+                            phone: "+91 98765 43210",
                             timeZone: "Asia/Kolkata",
                             serviceVertical: "AI & Workflow Automation",
                             proposalSummary: "Automate invoice intake and CRM sync.",
@@ -356,6 +378,7 @@ describe("Hono Worker API Integration (Groq + Cal.com + Google Sheets)", () => {
       }
 
       if (url === "https://api.cal.com/v2/bookings") {
+        calcomBookingsSent.push(JSON.parse(String(init?.body || "{}")));
         return new Response(
           JSON.stringify({
             status: "success",
@@ -452,7 +475,7 @@ describe("Hono Worker API Integration (Groq + Cal.com + Google Sheets)", () => {
             { role: "assistant", content: "Here are open slots on Dec 5." },
             {
               role: "user",
-              content: "Yes confirm 10:00 for Rohan Das (rohan@acme.io).",
+              content: "Yes confirm 10:00 for Rohan Das (rohan@acme.io, Phone: +91 98765 43210).",
             },
           ],
         }),
@@ -463,9 +486,14 @@ describe("Hono Worker API Integration (Groq + Cal.com + Google Sheets)", () => {
     const sse2 = await res2.text();
     assert.match(sse2, /"type":"booking"/);
     assert.match(sse2, /"bookingId":"98765"/);
+    assert.equal(calcomBookingsSent.length, 1);
+    assert.equal(calcomBookingsSent[0]?.attendee?.phoneNumber, "+919876543210");
+    assert.equal(calcomBookingsSent[0]?.metadata?.phone, "+91 98765 43210");
     assert.equal(sheetRowsAppended.length, 1);
     assert.equal(sheetRowsAppended[0][4], "Rohan Das");
     assert.equal(sheetRowsAppended[0][5], "rohan@acme.io");
+    assert.equal(sheetRowsAppended[0][7], "+91 98765 43210");
+    assert.match(String(sheetRowsAppended[0][10]), /Booked: 2026-12-05T10:00:00\.000Z \(Asia\/Kolkata\) \[98765\] \| Link: https:\/\/cal\.com\/video\/98765/);
   });
 
   it("enforces IP rate limiting after burst threshold", async () => {
