@@ -169,6 +169,10 @@ export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
       .filter(Boolean);
 
     try {
+      if (!supabase) {
+        throw new Error("Applications are temporarily unavailable. Please try again later.");
+      }
+
       const cvPath = `${selectedRole.slug}/${Date.now()}-${crypto.randomUUID()}-${sanitizeFileName(
         cvFile.name
       )}`;
