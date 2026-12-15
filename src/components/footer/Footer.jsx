@@ -135,9 +135,14 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/join-our-team" className="text-[#888888] hover:text-[#F5F5F3] transition-colors">
+                  <a
+                    href="https://careers.achaialabs.tech/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
+                  >
                     Careers
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>
