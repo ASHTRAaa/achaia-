@@ -54,29 +54,31 @@ export default function RoleDetail({ onApply }) {
             <span>Back to All Open Roles</span>
           </Link>
 
-          {/* Role Switcher Tabs so candidates can navigate roles smoothly */}
-          <nav
-            aria-label="Browse open roles"
-            className="flex flex-wrap items-center gap-2 mb-8"
-          >
-            {OPEN_ROLES.map((item) => {
-              const active = item.slug === role.slug;
-              return (
-                <Link
-                  key={item.slug}
-                  to={`/roles/${item.slug}`}
-                  aria-current={active ? "page" : undefined}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                    active
-                      ? "bg-[#111111] text-white"
-                      : "bg-white text-[#555555] border border-[#E2E2E5] hover:border-[#111111] hover:text-[#111111]"
-                  }`}
-                >
-                  {item.focusArea}
-                </Link>
-              );
-            })}
-          </nav>
+          {/* Role Switcher Tabs when multiple roles are open */}
+          {OPEN_ROLES.length > 1 && (
+            <nav
+              aria-label="Browse open roles"
+              className="flex flex-wrap items-center gap-2 mb-8"
+            >
+              {OPEN_ROLES.map((item) => {
+                const active = item.slug === role.slug;
+                return (
+                  <Link
+                    key={item.slug}
+                    to={`/roles/${item.slug}`}
+                    aria-current={active ? "page" : undefined}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                      active
+                        ? "bg-[#111111] text-white"
+                        : "bg-white text-[#555555] border border-[#E2E2E5] hover:border-[#111111] hover:text-[#111111]"
+                    }`}
+                  >
+                    {item.focusArea}
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-4">
@@ -220,33 +222,35 @@ export default function RoleDetail({ onApply }) {
         </div>
 
         {/* Next / Previous Role Navigation */}
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 mt-14 pt-8 border-t border-[#EFEFEF] grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Link
-            to={`/roles/${prevRole.slug}`}
-            className="group rounded-2xl border border-[#E5E5E7] p-5 hover:border-[#111111] transition-colors flex items-center justify-between gap-4"
-          >
-            <div>
-              <span className="text-xs text-[#737373] block mb-1">Previous Role</span>
-              <span className="text-sm sm:text-base font-medium text-[#111111]">
-                {prevRole.title}
-              </span>
-            </div>
-            <ArrowLeft className="w-4 h-4 text-[#666666] group-hover:text-[#111111] shrink-0" aria-hidden="true" />
-          </Link>
+        {OPEN_ROLES.length > 1 && (
+          <div className="max-w-5xl mx-auto px-5 sm:px-8 mt-14 pt-8 border-t border-[#EFEFEF] grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Link
+              to={`/roles/${prevRole.slug}`}
+              className="group rounded-2xl border border-[#E5E5E7] p-5 hover:border-[#111111] transition-colors flex items-center justify-between gap-4"
+            >
+              <div>
+                <span className="text-xs text-[#737373] block mb-1">Previous Role</span>
+                <span className="text-sm sm:text-base font-medium text-[#111111]">
+                  {prevRole.title}
+                </span>
+              </div>
+              <ArrowLeft className="w-4 h-4 text-[#666666] group-hover:text-[#111111] shrink-0" aria-hidden="true" />
+            </Link>
 
-          <Link
-            to={`/roles/${nextRole.slug}`}
-            className="group rounded-2xl border border-[#E5E5E7] p-5 hover:border-[#111111] transition-colors flex items-center justify-between gap-4 sm:text-right sm:flex-row-reverse"
-          >
-            <div>
-              <span className="text-xs text-[#737373] block mb-1">Next Role</span>
-              <span className="text-sm sm:text-base font-medium text-[#111111]">
-                {nextRole.title}
-              </span>
-            </div>
-            <ArrowRight className="w-4 h-4 text-[#666666] group-hover:text-[#111111] shrink-0" aria-hidden="true" />
-          </Link>
-        </div>
+            <Link
+              to={`/roles/${nextRole.slug}`}
+              className="group rounded-2xl border border-[#E5E5E7] p-5 hover:border-[#111111] transition-colors flex items-center justify-between gap-4 sm:text-right sm:flex-row-reverse"
+            >
+              <div>
+                <span className="text-xs text-[#737373] block mb-1">Next Role</span>
+                <span className="text-sm sm:text-base font-medium text-[#111111]">
+                  {nextRole.title}
+                </span>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[#666666] group-hover:text-[#111111] shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </section>
     </main>
   );
