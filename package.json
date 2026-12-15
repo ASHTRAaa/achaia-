@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:careers": "npm --prefix careers run dev",
     "prebuild": "node scripts/generate-sitemap.js",
     "build": "vite build",
+    "build:careers": "npm --prefix careers run build",
     "sitemap": "node scripts/generate-sitemap.js",
     "lint": "eslint .",
     "preview": "vite preview"
