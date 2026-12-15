@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    color: #111111;
+    background-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Architectural diagonal light beam backdrop matching the reference header */
+.hero-light-beams {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 58%, #ffffff 100%),
+    repeating-linear-gradient(
+      118deg,
+      rgba(240, 241, 244, 0.72) 0px,
+      rgba(240, 241, 244, 0.72) 56px,
+      rgba(255, 255, 255, 0.92) 56px,
+      rgba(255, 255, 255, 0.92) 118px,
+      rgba(232, 234, 238, 0.55) 118px,
+      rgba(232, 234, 238, 0.55) 144px
+    );
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog.career-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid #e5e5e7;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  color: #111111;
+  width: min(100% - 2rem, 42rem);
+  max-height: min(90dvh, 52rem);
+  box-shadow: 0 24px 64px -16px rgba(17, 17, 17, 0.22);
+}
+
+dialog.career-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.career-dialog::backdrop {
+  background-color: rgba(17, 17, 17, 0.48);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible post-interaction form validation (never raw :invalid) */
+.career-field-control {
+  font: inherit;
+  font-size: max(1rem, 0.9375rem);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.career-field-control:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.career-field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.career-field-control:is(:user-invalid, .user-invalid-fallback) + .career-field-error {
+  display: flex;
+}
+
+.career-field-control:user-valid {
+  border-color: #d4d4d8;
+}
+
+.career-field-error {
+  display: none;
+}
+
+/* Visually hidden live region & screen-reader utilities */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
