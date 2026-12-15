@@ -1,7 +1,16 @@
 import { Link } from "react-router-dom";
 import Logo from "../../assets/logo.svg?react";
 import FooterLogo from "./FooterLogo";
-import { FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import {
+  FaFacebook,
+  FaInstagram,
+  FaLinkedin,
+  FaQuora,
+  FaReddit,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
+import { SiSubstack } from "react-icons/si";
 import { HiOutlineMapPin, HiOutlineEnvelope, HiOutlinePhone } from "react-icons/hi2";
 
 const Footer = () => {
@@ -36,13 +45,14 @@ const Footer = () => {
             <p className="text-[#888888] text-sm sm:text-base leading-relaxed max-w-md">
               Achaia Labs is a product engineering and business automation company. We build, integrate, deploy, and maintain software systems that serve real operational and commercial needs.
             </p>
-            <div className="flex items-center gap-5 pt-3">
+            <div className="flex flex-wrap items-center gap-5 pt-3">
               <a
                 href="https://www.linkedin.com/search/results/all/?keywords=achaia%20labs&origin=RICH_QUERY_SUGGESTION&spellCorrectionEnabled=false&heroEntityKey=urn%3Ali%3Aorganization%3A112998902&position=0"
                 target="_blank"
                 rel="noreferrer"
                 className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
                 aria-label="LinkedIn"
+                title="LinkedIn"
               >
                 <FaLinkedin className="text-xl" />
               </a>
@@ -52,6 +62,7 @@ const Footer = () => {
                 rel="noreferrer"
                 className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
                 aria-label="X (Twitter)"
+                title="X (Twitter)"
               >
                 <FaXTwitter className="text-xl" />
               </a>
@@ -61,8 +72,59 @@ const Footer = () => {
                 rel="noreferrer"
                 className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
                 aria-label="Instagram"
+                title="Instagram"
               >
                 <FaInstagram className="text-xl" />
+              </a>
+              <a
+                href="https://www.facebook.com/achaialabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <FaFacebook className="text-xl" />
+              </a>
+              <a
+                href="https://www.youtube.com/@achaialabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                <FaYoutube className="text-xl" />
+              </a>
+              <a
+                href="https://www.reddit.com/user/AchaiaLabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
+                aria-label="Reddit"
+                title="Reddit"
+              >
+                <FaReddit className="text-xl" />
+              </a>
+              <a
+                href="https://www.quora.com/profile/Achaia-Labs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
+                aria-label="Quora"
+                title="Quora"
+              >
+                <FaQuora className="text-xl" />
+              </a>
+              <a
+                href="https://substack.com/@achaialabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-[#F5F5F3] transition-colors"
+                aria-label="Substack"
+                title="Substack"
+              >
+                <SiSubstack className="text-lg" />
               </a>
             </div>
           </div>

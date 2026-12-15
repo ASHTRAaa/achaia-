@@ -1,4 +1,14 @@
 import { Link } from "react-router-dom";
+import {
+  FaFacebook,
+  FaInstagram,
+  FaLinkedin,
+  FaQuora,
+  FaReddit,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
+import { SiSubstack } from "react-icons/si";
 import { OPEN_ROLES } from "../data/roles";
 import Logo from "../assets/logo.svg?react";
 
@@ -15,30 +25,86 @@ export default function Footer() {
             <p className="text-sm text-[#8E8E93] max-w-sm leading-relaxed">
               Product engineering, commerce systems, and business automation studio based in Kolkata—hiring high-ownership talent across Operations and Marketing.
             </p>
-            <div className="flex items-center gap-5 pt-2 text-xs font-medium text-[#A1A1AA]">
+            <div className="flex flex-wrap items-center gap-5 pt-2">
               <a
                 href="https://www.linkedin.com/company/achaialabs"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-white transition-colors underline underline-offset-4 decoration-white/25"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="LinkedIn"
+                title="LinkedIn"
               >
-                LinkedIn
-              </a>
-              <a
-                href="https://www.instagram.com/achaialabs"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white transition-colors underline underline-offset-4 decoration-white/25"
-              >
-                Instagram
+                <FaLinkedin className="text-xl" aria-hidden="true" />
               </a>
               <a
                 href="https://x.com/achaialabs"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-white transition-colors underline underline-offset-4 decoration-white/25"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="X (Twitter)"
+                title="X (Twitter)"
               >
-                X (Twitter)
+                <FaXTwitter className="text-xl" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.instagram.com/achaialabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <FaInstagram className="text-xl" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.facebook.com/achaialabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <FaFacebook className="text-xl" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.youtube.com/@achaialabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                <FaYoutube className="text-xl" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.reddit.com/user/AchaiaLabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="Reddit"
+                title="Reddit"
+              >
+                <FaReddit className="text-xl" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.quora.com/profile/Achaia-Labs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="Quora"
+                title="Quora"
+              >
+                <FaQuora className="text-xl" aria-hidden="true" />
+              </a>
+              <a
+                href="https://substack.com/@achaialabs"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#888888] hover:text-white transition-colors"
+                aria-label="Substack"
+                title="Substack"
+              >
+                <SiSubstack className="text-lg" aria-hidden="true" />
               </a>
             </div>
           </div>

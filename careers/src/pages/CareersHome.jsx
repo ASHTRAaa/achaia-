@@ -30,15 +30,16 @@ const FILTER_PILLS = [
   { id: "marketing", label: "Marketing" },
 ];
 
-export default function CareersHome({ onApply }) {
+export default function CareersHome() {
   const [activePill, setActivePill] = useState("all");
   const [selectedType, setSelectedType] = useState("all");
 
   const filteredRoles = useMemo(() => {
     return OPEN_ROLES.filter((role) => {
+      const roleDepartments = role.departments || [role.department];
       if (activePill === "remote" && !role.isRemote) return false;
-      if (activePill === "operations" && role.department !== "Operations") return false;
-      if (activePill === "marketing" && role.department !== "Marketing") return false;
+      if (activePill === "operations" && !roleDepartments.includes("Operations")) return false;
+      if (activePill === "marketing" && !roleDepartments.includes("Marketing")) return false;
       if (selectedType !== "all" && role.type !== selectedType) return false;
       return true;
     });
@@ -58,7 +59,7 @@ export default function CareersHome({ onApply }) {
               Work With Us
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[#666666] max-w-xl leading-relaxed">
-              Join Achaia Labs&apos; Operations and Marketing teams—driving B2B sales, lead acquisition, demand generation, and brand storytelling.
+              Join Achaia Labs&apos; Growth &amp; Operations team—driving social storytelling, outbound lead acquisition, and qualified client pipeline.
             </p>
           </div>
 
@@ -170,17 +171,16 @@ export default function CareersHome({ onApply }) {
                       {role.location}
                     </div>
 
-                    {/* Explicit Apply Button with Icon */}
+                    {/* Explicit Apply Link with Icon -> navigates to role description */}
                     <div className="md:col-span-2 flex items-center md:justify-end gap-2 pt-1 md:pt-0">
-                      <button
-                        type="button"
-                        onClick={() => onApply(role.slug)}
-                        aria-label={`Apply for ${role.title}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all cursor-pointer shrink-0"
+                      <Link
+                        to={`/roles/${role.slug}`}
+                        aria-label={`View role and apply for ${role.title}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all shrink-0"
                       >
                         <span>Apply</span>
                         <Send className="w-3 h-3" aria-hidden="true" />
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </article>
@@ -270,7 +270,7 @@ export default function CareersHome({ onApply }) {
               <div className="pt-8 flex justify-end">
                 <button
                   type="button"
-                  onClick={() => onApply(OPEN_ROLES[0].slug)}
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>Apply Now!</span>

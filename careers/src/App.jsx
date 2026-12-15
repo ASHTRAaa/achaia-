@@ -34,7 +34,7 @@ export default function App() {
 
       <div className="flex-1">
         <Routes>
-          <Route path="/" element={<CareersHome onApply={handleOpenApply} />} />
+          <Route path="/" element={<CareersHome />} />
           <Route path="/roles/:slug" element={<RoleDetail onApply={handleOpenApply} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
