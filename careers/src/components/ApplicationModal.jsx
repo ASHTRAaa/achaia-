@@ -36,6 +36,17 @@ function sanitizeFileName(name) {
   return name.replace(/[^a-zA-Z0-9.\-_]/g, "_");
 }
 
+function getCvMimeType(file) {
+  if (file.type) return file.type;
+  const lower = file.name.toLowerCase();
+  if (lower.endsWith(".pdf")) return "application/pdf";
+  if (lower.endsWith(".doc")) return "application/msword";
+  if (lower.endsWith(".docx")) {
+    return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  }
+  return "application/octet-stream";
+}
+
 export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
   const dialogRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -180,7 +191,7 @@ export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
       const { error: uploadError } = await supabase.storage
         .from(CV_BUCKET)
         .upload(cvPath, cvFile, {
-          contentType: cvFile.type || "application/octet-stream",
+          contentType: getCvMimeType(cvFile),
           upsert: false,
         });
 
