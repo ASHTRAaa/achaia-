@@ -11,10 +11,9 @@ import {
 } from "lucide-react";
 import {
   COMPANY_VALUES,
-  EMPLOYMENT_TYPES,
-  OPEN_ROLES,
   PERKS_AND_BENEFITS,
 } from "../data/roles";
+import { useRoles } from "../context/RolesContext";
 
 const PERK_ICONS = {
   clock: Clock,
@@ -31,11 +30,16 @@ const FILTER_PILLS = [
 ];
 
 export default function CareersHome() {
+  const { roles } = useRoles();
   const [activePill, setActivePill] = useState("all");
   const [selectedType, setSelectedType] = useState("all");
 
+  const employmentTypes = useMemo(() => {
+    return Array.from(new Set(roles.map((r) => r.type).filter(Boolean)));
+  }, [roles]);
+
   const filteredRoles = useMemo(() => {
-    return OPEN_ROLES.filter((role) => {
+    return roles.filter((role) => {
       const roleDepartments = role.departments || [role.department];
       if (activePill === "remote" && !role.isRemote) return false;
       if (activePill === "operations" && !roleDepartments.includes("Operations")) return false;
@@ -43,7 +47,7 @@ export default function CareersHome() {
       if (selectedType !== "all" && role.type !== selectedType) return false;
       return true;
     });
-  }, [activePill, selectedType]);
+  }, [roles, activePill, selectedType]);
 
   return (
     <main>
@@ -104,7 +108,7 @@ export default function CareersHome() {
                 className="appearance-none bg-white border border-[#DFDFE2] hover:border-[#111111] text-[#111111] text-xs sm:text-[13px] font-medium rounded-full pl-4 pr-10 py-2 cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
               >
                 <option value="all">Filter by: All Types</option>
-                {EMPLOYMENT_TYPES.map((type) => (
+                {employmentTypes.map((type) => (
                   <option key={type} value={type}>
                     {type}
                   </option>
@@ -175,11 +179,17 @@ export default function CareersHome() {
                     <div className="md:col-span-2 flex items-center md:justify-end gap-2 pt-1 md:pt-0">
                       <Link
                         to={`/roles/${role.slug}`}
-                        aria-label={`View role and apply for ${role.title}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all shrink-0"
+                        aria-label={`View role for ${role.title}`}
+                        className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium active:scale-[0.98] transition-all shrink-0 ${
+                          role.acceptingApplications === false
+                            ? "bg-[#F4F4F5] text-[#666666] border border-[#E2E2E5] hover:border-[#111111]"
+                            : "bg-[#111111] text-white hover:bg-[#2A2A2A]"
+                        }`}
                       >
-                        <span>Apply</span>
-                        <Send className="w-3 h-3" aria-hidden="true" />
+                        <span>{role.acceptingApplications === false ? "Paused" : "Apply"}</span>
+                        {role.acceptingApplications !== false && (
+                          <Send className="w-3 h-3" aria-hidden="true" />
+                        )}
                       </Link>
                     </div>
                   </div>

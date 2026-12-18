@@ -7,6 +7,16 @@ export default function BlogCard({ post }) {
   return (
     <article className="group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-[#181818] border border-[#2E2E2E] hover:border-[#315EFB]/60 transition-all duration-300 hover:shadow-xl hover:shadow-black/40">
       <div>
+        {post.coverImage && (
+          <Link to={`/blog/${post.slug}`} className="block mb-5 overflow-hidden rounded-2xl border border-[#2B2B2B]">
+            <img
+              src={post.coverImage}
+              alt={post.title}
+              loading="lazy"
+              className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </Link>
+        )}
         {/* Category & Meta */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <span className="px-3 py-1 rounded-full bg-[#222222] border border-[#333333] text-xs font-mono font-medium text-[#315EFB]">

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ApplicationModal from "./components/ApplicationModal";
+import { RolesProvider } from "./context/RolesContext";
 import CareersHome from "./pages/CareersHome";
 import RoleDetail from "./pages/RoleDetail";
 
@@ -28,26 +29,28 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
-      <ScrollToTop />
-      <Navbar />
+    <RolesProvider>
+      <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+        <ScrollToTop />
+        <Navbar />
 
-      <div className="flex-1">
-        <Routes>
-          <Route path="/" element={<CareersHome />} />
-          <Route path="/roles/:slug" element={<RoleDetail onApply={handleOpenApply} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <div className="flex-1">
+          <Routes>
+            <Route path="/" element={<CareersHome />} />
+            <Route path="/roles/:slug" element={<RoleDetail onApply={handleOpenApply} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
+
+        <Footer />
+
+        <ApplicationModal
+          isOpen={modalOpen}
+          initialRoleSlug={selectedRoleSlug}
+          onClose={handleCloseApply}
+        />
       </div>
-
-      <Footer />
-
-      <ApplicationModal
-        isOpen={modalOpen}
-        initialRoleSlug={selectedRoleSlug}
-        onClose={handleCloseApply}
-      />
-    </div>
+    </RolesProvider>
   );
 }
 
