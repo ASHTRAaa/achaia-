@@ -14,13 +14,18 @@ const CookieConsent = () => {
   });
 
   useEffect(() => {
-    // Show banner after a slight delay if no consent is saved
+    // Show banner once the user scrolls past the initial fold if no consent is saved
     const consent = localStorage.getItem("achaia_cookie_consent");
     if (!consent) {
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 1500);
-      return () => clearTimeout(timer);
+      const handleScroll = () => {
+        if (window.scrollY > 120) {
+          setIsVisible(true);
+          window.removeEventListener("scroll", handleScroll);
+        }
+      };
+      handleScroll();
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      return () => window.removeEventListener("scroll", handleScroll);
     }
   }, []);
 
@@ -66,7 +71,7 @@ const CookieConsent = () => {
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 80, opacity: 0, scale: 0.95 }}
           transition={{ type: "spring", damping: 20, stiffness: 100 }}
-          className="fixed bottom-6 right-6 left-6 md:left-auto md:max-w-md z-50 rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 text-slate-800"
+          className="fixed bottom-4 left-4 right-24 sm:right-auto sm:bottom-5 sm:left-6 sm:max-w-sm z-40 rounded-2xl bg-white border border-slate-200 shadow-2xl p-4 sm:p-5 text-slate-800"
         >
           {/* Banner Layout */}
           <div className="flex flex-col gap-4">

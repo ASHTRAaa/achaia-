@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "../../assets/logo.svg?react";
 import FooterLogo from "./FooterLogo";
+import PartnerBadge from "../common/PartnerBadge";
 import {
   FaFacebook,
   FaInstagram,
@@ -126,6 +127,15 @@ const Footer = () => {
               >
                 <SiSubstack className="text-lg" />
               </a>
+            </div>
+
+            {/* Official Hostinger Partner Credential */}
+            <div className="pt-4 mt-2 border-t border-[#1E1E22] inline-flex items-center gap-3.5">
+              <PartnerBadge className="h-9 sm:h-10 w-auto" loading="lazy" />
+              <div className="text-xs leading-snug">
+                <p className="font-medium text-[#D4D4D4]">Official Hostinger Partner</p>
+                <p className="text-[#777777]">Hostinger Partner Program</p>
+              </div>
             </div>
           </div>
 

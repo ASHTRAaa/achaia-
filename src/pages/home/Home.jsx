@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSEO } from "../../hooks/useSEO";
+import PartnershipStrip from "../../components/home/PartnershipStrip";
 import ScrollShowcase from "../../components/home/ScrollShowcase";
 import MulticolorConversion from "../../components/home/MulticolorConversion";
 import WorkCardStack from "../../components/home/WorkCardStack";
@@ -130,6 +131,9 @@ const Home = () => {
 
   return (
     <div className="bg-[#111111] text-[#F5F5F3]">
+      {/* ── OFFICIAL HOSTINGER PARTNERSHIP STRIP ── */}
+      <PartnershipStrip />
+
       {/* ── SECTION 2: SCROLL-DRIVEN SERVICE SHOWCASE (MICRO1 INTELLIGENCE REPLICA) ── */}
       <ScrollShowcase />
 

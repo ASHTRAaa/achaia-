@@ -345,10 +345,14 @@ const AchaiaAgentWidget = () => {
 
   useEffect(() => {
     if (teaserDismissed) return;
-    const timer = window.setTimeout(() => {
-      setTeaserReady(true);
-    }, 850);
-    return () => window.clearTimeout(timer);
+    const handleScroll = () => {
+      if (window.scrollY > 120) {
+        setTeaserReady(true);
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [teaserDismissed]);
 
   const dismissTeaser = () => {
