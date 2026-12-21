@@ -8,12 +8,13 @@ import {
   Send,
   Wallet,
 } from "lucide-react";
-import { OPEN_ROLES } from "../data/roles";
+import { useRoles } from "../context/RolesContext";
 
 export default function RoleDetail({ onApply }) {
+  const { roles } = useRoles();
   const { slug } = useParams();
-  const currentIndex = OPEN_ROLES.findIndex((r) => r.slug === slug);
-  const role = currentIndex >= 0 ? OPEN_ROLES[currentIndex] : null;
+  const currentIndex = roles.findIndex((r) => r.slug === slug);
+  const role = currentIndex >= 0 ? roles[currentIndex] : null;
 
   if (!role) {
     return (
@@ -38,8 +39,9 @@ export default function RoleDetail({ onApply }) {
     );
   }
 
-  const prevRole = OPEN_ROLES[(currentIndex - 1 + OPEN_ROLES.length) % OPEN_ROLES.length];
-  const nextRole = OPEN_ROLES[(currentIndex + 1) % OPEN_ROLES.length];
+  const prevRole = roles[(currentIndex - 1 + roles.length) % roles.length];
+  const nextRole = roles[(currentIndex + 1) % roles.length];
+  const canApply = role.acceptingApplications !== false && role.status !== "paused";
 
   return (
     <main>
@@ -55,12 +57,12 @@ export default function RoleDetail({ onApply }) {
           </Link>
 
           {/* Role Switcher Tabs when multiple roles are open */}
-          {OPEN_ROLES.length > 1 && (
+          {roles.length > 1 && (
             <nav
               aria-label="Browse open roles"
               className="flex flex-wrap items-center gap-2 mb-8"
             >
-              {OPEN_ROLES.map((item) => {
+              {roles.map((item) => {
                 const active = item.slug === role.slug;
                 return (
                   <Link
@@ -104,14 +106,20 @@ export default function RoleDetail({ onApply }) {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onApply(role.slug)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#111111] text-white text-sm font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all shrink-0 cursor-pointer"
-            >
-              <span>Apply for this Role</span>
-              <Send className="w-4 h-4" aria-hidden="true" />
-            </button>
+            {canApply ? (
+              <button
+                type="button"
+                onClick={() => onApply(role.slug)}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#111111] text-white text-sm font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all shrink-0 cursor-pointer"
+              >
+                <span>Apply for this Role</span>
+                <Send className="w-4 h-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <span className="inline-flex items-center justify-center px-5 py-3 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-medium shrink-0">
+                Applications Currently Paused
+              </span>
+            )}
           </div>
         </div>
       </section>
@@ -205,14 +213,24 @@ export default function RoleDetail({ onApply }) {
                 </div>
               </dl>
 
-              <button
-                type="button"
-                onClick={() => onApply(role.slug)}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#111111] text-white text-sm font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all cursor-pointer"
-              >
-                <span>Apply Now</span>
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
+              {canApply ? (
+                <button
+                  type="button"
+                  onClick={() => onApply(role.slug)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#111111] text-white text-sm font-medium hover:bg-[#2A2A2A] active:scale-[0.98] transition-all cursor-pointer"
+                >
+                  <span>Apply Now</span>
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#EFEFF2] text-[#737373] text-sm font-medium cursor-not-allowed"
+                >
+                  <span>Applications Paused</span>
+                </button>
+              )}
 
               <p className="text-xs text-[#737373] text-center">
                 Takes ~2 minutes · CV &amp; portfolio/socials accepted
@@ -222,7 +240,7 @@ export default function RoleDetail({ onApply }) {
         </div>
 
         {/* Next / Previous Role Navigation */}
-        {OPEN_ROLES.length > 1 && (
+        {roles.length > 1 && (
           <div className="max-w-5xl mx-auto px-5 sm:px-8 mt-14 pt-8 border-t border-[#EFEFEF] grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               to={`/roles/${prevRole.slug}`}

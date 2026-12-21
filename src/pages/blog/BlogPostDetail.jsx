@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { getBlogPostBySlug, getRelatedPosts } from "../../data/blog/index.js";
+import DOMPurify from "dompurify";
+import { getBlogPostBySlug } from "../../data/blog/index.js";
+import { fetchAllBlogPosts, fetchBlogPostBySlug, pickRelatedPosts } from "../../lib/blogApi.js";
 import { useBlogSEO } from "../../hooks/useBlogSEO.js";
 import TableOfContents from "../../components/blog/TableOfContents.jsx";
 import FAQSection from "../../components/blog/FAQSection.jsx";
@@ -18,33 +20,54 @@ import {
 
 export default function BlogPostDetail() {
   const { slug } = useParams();
-  const post = getBlogPostBySlug(slug);
+  const staticMatch = getBlogPostBySlug(slug);
+  const [post, setPost] = useState(staticMatch);
+  const [relatedPosts, setRelatedPosts] = useState([]);
+  const [checkedRemote, setCheckedRemote] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
+    Promise.all([fetchBlogPostBySlug(slug), fetchAllBlogPosts()]).then(
+      ([foundPost, allPosts]) => {
+        if (!active) return;
+        setPost(foundPost);
+        setRelatedPosts(foundPost ? pickRelatedPosts(allPosts, foundPost, 2) : []);
+        setCheckedRemote(true);
+      }
+    );
+    return () => {
+      active = false;
+    };
   }, [slug]);
 
-  // If slug is invalid, redirect to 404 or blog hub
-  if (!post) {
-    return <Navigate to="/blog" replace />;
-  }
-
-  const relatedPosts = getRelatedPosts(post.slug, 2);
-
   useBlogSEO({
-    title: post.metaTitle || post.title,
-    description: post.metaDescription || post.excerpt,
-    path: `/blog/${post.slug}`,
-    isArticle: true,
-    publishDate: post.publishDate,
-    modifiedDate: post.modifiedDate,
-    category: post.category,
+    title: post?.metaTitle || post?.title || "Engineering Blog",
+    description: post?.metaDescription || post?.excerpt || "",
+    path: `/blog/${post?.slug || slug || ""}`,
+    isArticle: Boolean(post),
+    publishDate: post?.publishDate,
+    modifiedDate: post?.modifiedDate,
+    category: post?.category,
     breadcrumbs: [
       { name: "Home", url: "/" },
       { name: "Blog", url: "/blog" },
-      { name: post.title, url: `/blog/${post.slug}` },
+      ...(post ? [{ name: post.title, url: `/blog/${post.slug}` }] : []),
     ],
   });
+
+  if (!post && !checkedRemote) {
+    return (
+      <div className="font-body-md text-[#888888] bg-[#111111] min-h-screen flex items-center justify-center">
+        Loading article...
+      </div>
+    );
+  }
+
+  // If slug is invalid even after checking Supabase, redirect to blog hub
+  if (!post) {
+    return <Navigate to="/blog" replace />;
+  }
 
   return (
     <div className="font-body-md text-[#F5F5F3] bg-[#111111] min-h-screen">
@@ -119,33 +142,50 @@ export default function BlogPostDetail() {
             </div>
             <div>
               <p className="text-xs font-mono text-[#F5F5F3] font-medium">
-                Achaia Labs Engineering Team
+                {post.authorName || "Achaia Labs Engineering Team"}
               </p>
               <p className="text-xs text-[#777777]">
-                Product Engineering & Systems Architecture
+                {post.authorRole || "Product Engineering & Systems Architecture"}
               </p>
             </div>
           </div>
+
+          {post.coverImage && (
+            <div className="mt-8 rounded-3xl overflow-hidden border border-[#262626]">
+              <img
+                src={post.coverImage}
+                alt={post.title}
+                className="w-full max-h-[460px] object-cover"
+              />
+            </div>
+          )}
         </header>
 
         {/* Article Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Main Article Content Column */}
           <article className="lg:col-span-8 order-2 lg:order-1">
-            {/* Sections */}
-            <div className="prose prose-invert max-w-none space-y-12 text-[#CCCCCC] text-base leading-relaxed">
-              {post.sections?.map((section) => (
-                <section key={section.id} id={section.id} className="scroll-mt-24">
-                  <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F5F3] tracking-tight mb-5 pb-2 border-b border-[#222222]">
-                    {section.h2}
-                  </h2>
-                  <div
-                    className="article-body-content space-y-4"
-                    dangerouslySetInnerHTML={{ __html: section.content }}
-                  />
-                </section>
-              ))}
-            </div>
+            {/* Article Body: supports TipTap single HTML body OR legacy multi-section format */}
+            {post.contentHtml && post.contentHtml.trim() ? (
+              <div
+                className="prose prose-invert max-w-none article-body-content space-y-5 text-[#CCCCCC] text-base leading-relaxed [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-semibold [&_h2]:text-[#F5F5F3] [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-[#222222] [&_h2]:scroll-mt-24 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#F5F5F3] [&_h3]:mt-7 [&_h3]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1.5 [&_a]:text-[#6B8FFF] [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-[#315EFB] [&_blockquote]:pl-4 [&_blockquote]:py-1 [&_blockquote]:text-[#E4E4E7] [&_img]:rounded-2xl [&_img]:border [&_img]:border-[#2A2A32] [&_img]:my-6 [&_pre]:bg-[#0B0B0E] [&_pre]:border [&_pre]:border-[#2A2A32] [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-[#303030] [&_th]:bg-[#181818] [&_th]:p-3 [&_th]:text-left [&_td]:border [&_td]:border-[#303030] [&_td]:p-3"
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.contentHtml) }}
+              />
+            ) : (
+              <div className="prose prose-invert max-w-none space-y-12 text-[#CCCCCC] text-base leading-relaxed">
+                {post.sections?.map((section) => (
+                  <section key={section.id} id={section.id} className="scroll-mt-24">
+                    <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F5F3] tracking-tight mb-5 pb-2 border-b border-[#222222]">
+                      {section.h2}
+                    </h2>
+                    <div
+                      className="article-body-content space-y-4"
+                      dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(section.content || "") }}
+                    />
+                  </section>
+                ))}
+              </div>
+            )}
 
             {/* Contextual Lead Capture Form */}
             <BlogLeadForm

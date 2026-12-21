@@ -9,10 +9,11 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { SiSubstack } from "react-icons/si";
-import { OPEN_ROLES } from "../data/roles";
+import { useRoles } from "../context/RolesContext";
 import Logo from "../assets/logo.svg?react";
 
 export default function Footer() {
+  const { roles } = useRoles();
   return (
     <footer className="bg-[#0A0A0C] text-[#A1A1AA] pt-16 sm:pt-20 overflow-hidden border-t border-[#1C1C20]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -115,7 +116,7 @@ export default function Footer() {
                 Open Roles
               </p>
               <ul className="space-y-2.5 text-xs sm:text-sm">
-                {OPEN_ROLES.map((role) => (
+                {roles.map((role) => (
                   <li key={role.slug}>
                     <Link
                       to={`/roles/${role.slug}`}

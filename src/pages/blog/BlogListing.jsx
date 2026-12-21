@@ -1,11 +1,13 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { blogPosts, blogCategories } from "../../data/blog/index.js";
+import { blogPosts as staticBlogPosts, blogCategories } from "../../data/blog/index.js";
+import { fetchAllBlogPosts } from "../../lib/blogApi.js";
 import BlogCard from "../../components/blog/BlogCard.jsx";
 import { useBlogSEO } from "../../hooks/useBlogSEO.js";
 import { HiOutlineMagnifyingGlass, HiOutlineArrowRight } from "react-icons/hi2";
 
 export default function BlogListing() {
+  const [allPosts, setAllPosts] = useState(staticBlogPosts);
   const [selectedCategory, setSelectedCategory] = useState("All Articles");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -21,10 +23,25 @@ export default function BlogListing() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
+    fetchAllBlogPosts().then((merged) => {
+      if (active) setAllPosts(merged);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
+  const categories = useMemo(() => {
+    const set = new Set(blogCategories);
+    allPosts.forEach((p) => {
+      if (p.category) set.add(p.category);
+    });
+    return Array.from(set);
+  }, [allPosts]);
+
   const filteredPosts = useMemo(() => {
-    return blogPosts.filter((post) => {
+    return allPosts.filter((post) => {
       const matchesCategory =
         selectedCategory === "All Articles" || post.category === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
@@ -32,10 +49,10 @@ export default function BlogListing() {
         !q ||
         post.title.toLowerCase().includes(q) ||
         post.excerpt.toLowerCase().includes(q) ||
-        post.primaryKeyword.toLowerCase().includes(q);
+        (post.primaryKeyword || "").toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [allPosts, selectedCategory, searchQuery]);
 
   return (
     <div className="font-body-md text-[#F5F5F3] bg-[#111111] min-h-screen">
@@ -57,7 +74,7 @@ export default function BlogListing() {
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10 pb-6 border-b border-[#262626]">
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-            {blogCategories.map((cat) => {
+            {categories.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
                 <button

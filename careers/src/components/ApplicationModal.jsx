@@ -10,7 +10,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { OPEN_ROLES } from "../data/roles";
+import { useRoles } from "../context/RolesContext";
 import { supabase, CV_BUCKET, APPLICATIONS_TABLE } from "../lib/supabaseClient";
 
 const MAX_CV_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -36,7 +36,20 @@ function sanitizeFileName(name) {
   return name.replace(/[^a-zA-Z0-9.\-_]/g, "_");
 }
 
+function getCvMimeType(file) {
+  if (file.type) return file.type;
+  const lower = file.name.toLowerCase();
+  if (lower.endsWith(".pdf")) return "application/pdf";
+  if (lower.endsWith(".doc")) return "application/msword";
+  if (lower.endsWith(".docx")) {
+    return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  }
+  return "application/octet-stream";
+}
+
 export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
+  const { roles } = useRoles();
+  const applicableRoles = roles.filter((r) => r.acceptingApplications !== false && r.status !== "paused");
   const dialogRef = useRef(null);
   const fileInputRef = useRef(null);
   const titleId = useId();
@@ -51,7 +64,7 @@ export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [statusMessage, setStatusMessage] = useState("");
 
-  const selectedSlug = overrideSlug ?? initialRoleSlug ?? OPEN_ROLES[0].slug;
+  const selectedSlug = overrideSlug ?? initialRoleSlug ?? applicableRoles[0]?.slug ?? "";
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -99,7 +112,7 @@ export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
   }, []);
 
   const selectedRole =
-    OPEN_ROLES.find((r) => r.slug === selectedSlug) || OPEN_ROLES[0];
+    applicableRoles.find((r) => r.slug === selectedSlug) || applicableRoles[0] || roles[0];
 
   const handleFieldChange = (e) => {
     const { name, value } = e.target;
@@ -180,7 +193,7 @@ export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
       const { error: uploadError } = await supabase.storage
         .from(CV_BUCKET)
         .upload(cvPath, cvFile, {
-          contentType: cvFile.type || "application/octet-stream",
+          contentType: getCvMimeType(cvFile),
           upsert: false,
         });
 
@@ -346,7 +359,7 @@ export default function ApplicationModal({ isOpen, initialRoleSlug, onClose }) {
                 required
                 className="career-field-control w-full px-3.5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-[#111111]"
               >
-                {OPEN_ROLES.map((r) => (
+                {applicableRoles.map((r) => (
                   <option key={r.slug} value={r.slug}>
                     {r.title} — {r.department} ({r.location})
                   </option>
