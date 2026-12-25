@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" fill="none" role="img" aria-label="Achaia Labs Snowy Christmas Twilight Scene">
+  <defs>
+    <linearGradient id="skyGrad" x1="380" y1="0" x2="380" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="52%" stop-color="#101B2D"/>
+      <stop offset="86%" stop-color="#0F2022"/>
+      <stop offset="100%" stop-color="#121318"/>
+    </linearGradient>
+    <radialGradient id="cobaltAurora" cx="22%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#315EFB" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#315EFB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldAurora" cx="50%" cy="22%" r="40%">
+      <stop offset="0%" stop-color="#F5C451" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#D97706" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#F5C451" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crimsonGlow" cx="80%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#F5C451" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F5C451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heroTree" x1="380" y1="62" x2="380" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#145349"/>
+      <stop offset="50%" stop-color="#0C352E"/>
+      <stop offset="100%" stop-color="#08201C"/>
+    </linearGradient>
+    <linearGradient id="snowRidgeBack" x1="380" y1="185" x2="380" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#121318"/>
+    </linearGradient>
+    <linearGradient id="snowRidgeFront" x1="380" y1="218" x2="380" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#273244"/>
+      <stop offset="45%" stop-color="#161922"/>
+      <stop offset="100%" stop-color="#121318"/>
+    </linearGradient>
+    <linearGradient id="ribbonGold" x1="312" y1="145" x2="448" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F5C451"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="ribbonCobalt" x1="300" y1="205" x2="455" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#315EFB"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="380" y1="220" x2="380" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121318" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#121318" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Night sky base + aurora glows -->
+  <rect width="760" height="280" fill="url(#skyGrad)"/>
+  <rect width="760" height="280" fill="url(#cobaltAurora)"/>
+  <rect width="760" height="280" fill="url(#goldAurora)"/>
+  <rect width="760" height="280" fill="url(#crimsonGlow)"/>
+
+  <!-- Warm bokeh orbs -->
+  <circle cx="148" cy="76" r="22" fill="#F5C451" fill-opacity="0.06"/>
+  <circle cx="220" cy="118" r="14" fill="#60A5FA" fill-opacity="0.08"/>
+  <circle cx="562" cy="84" r="26" fill="#FDE68A" fill-opacity="0.06"/>
+  <circle cx="628" cy="132" r="16" fill="#FB7185" fill-opacity="0.07"/>
+  <circle cx="92" cy="148" r="11" fill="#F5F5F3" fill-opacity="0.07"/>
+  <circle cx="672" cy="64" r="12" fill="#93C5FD" fill-opacity="0.09"/>
+
+  <!-- Distant twinkling stars -->
+  <g fill="#FEF9C3">
+    <circle cx="64" cy="42" r="1.4" opacity="0.7"/>
+    <circle cx="118" cy="96" r="1.1" opacity="0.55"/>
+    <circle cx="186" cy="46" r="1.6" opacity="0.8"/>
+    <circle cx="272" cy="68" r="1.2" opacity="0.65"/>
+    <circle cx="312" cy="34" r="1.5" opacity="0.75"/>
+    <circle cx="456" cy="38" r="1.5" opacity="0.8"/>
+    <circle cx="512" cy="66" r="1.1" opacity="0.55"/>
+    <circle cx="592" cy="42" r="1.6" opacity="0.85"/>
+    <circle cx="654" cy="94" r="1.2" opacity="0.6"/>
+    <circle cx="712" cy="48" r="1.5" opacity="0.72"/>
+  </g>
+  <!-- 4-point mini sparkle stars -->
+  <path d="M242 38L244.4 45.6L252 48L244.4 50.4L242 58L239.6 50.4L232 48L239.6 45.6Z" fill="#FDE68A" opacity="0.75"/>
+  <path d="M532 104L534 110L540 112L534 114L532 120L530 114L524 112L530 110Z" fill="#FDE68A" opacity="0.7"/>
+  <path d="M686 116L687.6 121.4L693 123L687.6 124.6L686 130L684.4 124.6L679 123L684.4 121.4Z" fill="#93C5FD" opacity="0.75"/>
+
+  <!-- Subtle curved fairy-light swags flanking the top corners -->
+  <path d="M-10 26 Q 110 74 236 16" stroke="rgba(245,245,243,0.22)" stroke-width="1.3" fill="none"/>
+  <path d="M524 16 Q 646 74 770 26" stroke="rgba(245,245,243,0.22)" stroke-width="1.3" fill="none"/>
+  <!-- Left bulbs -->
+  <g>
+    <circle cx="44" cy="41" r="10" fill="#F5C451" opacity="0.22"/><circle cx="44" cy="41" r="4" fill="#FDE68A"/>
+    <circle cx="96" cy="49" r="10" fill="#E11D48" opacity="0.22"/><circle cx="96" cy="49" r="4" fill="#FB7185"/>
+    <circle cx="148" cy="44" r="10" fill="#315EFB" opacity="0.24"/><circle cx="148" cy="44" r="4" fill="#60A5FA"/>
+    <circle cx="196" cy="31" r="9" fill="#10B981" opacity="0.24"/><circle cx="196" cy="31" r="3.6" fill="#34D399"/>
+  </g>
+  <!-- Right bulbs -->
+  <g>
+    <circle cx="564" cy="31" r="9" fill="#10B981" opacity="0.24"/><circle cx="564" cy="31" r="3.6" fill="#34D399"/>
+    <circle cx="614" cy="44" r="10" fill="#315EFB" opacity="0.24"/><circle cx="614" cy="44" r="4" fill="#60A5FA"/>
+    <circle cx="666" cy="49" r="10" fill="#F5C451" opacity="0.24"/><circle cx="666" cy="49" r="4" fill="#FDE68A"/>
+    <circle cx="716" cy="40" r="10" fill="#E11D48" opacity="0.24"/><circle cx="716" cy="40" r="4" fill="#FB7185"/>
+  </g>
+
+  <!-- Distant snowy mountain ridges -->
+  <path d="M0 218 Q 115 170 250 206 T 510 204 T 760 198 V 280 H 0 Z" fill="url(#snowRidgeBack)"/>
+
+  <!-- Background side pine silhouettes -->
+  <g opacity="0.88">
+    <path d="M126 126L164 226H88Z" fill="#0B2D28"/>
+    <path d="M126 126L136 152C129 154 123 154 116 152Z" fill="#E2E8F0" opacity="0.65"/>
+    <path d="M196 146L228 228H164Z" fill="#10293F"/>
+    <path d="M196 146L205 168C199 170 193 170 187 168Z" fill="#E2E8F0" opacity="0.58"/>
+    <path d="M562 142L596 228H528Z" fill="#10293F"/>
+    <path d="M562 142L571 165C565 167 559 167 553 165Z" fill="#E2E8F0" opacity="0.58"/>
+    <path d="M634 120L676 228H592Z" fill="#0B2D28"/>
+    <path d="M634 120L645 148C637 151 631 151 623 148Z" fill="#E2E8F0" opacity="0.68"/>
+  </g>
+
+  <!-- Soft snow-lit rim behind center hero tree -->
+  <ellipse cx="380" cy="182" rx="115" ry="70" fill="#10B981" fill-opacity="0.1"/>
+  <circle cx="380" cy="54" r="44" fill="url(#starHalo)"/>
+
+  <!-- Centerpiece geometric Achaia "A" Christmas tree -->
+  <path d="M380 62L464 230H296L380 62Z" fill="url(#heroTree)" stroke="rgba(245,245,243,0.22)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M380 62L418 138L380 119L342 138Z" fill="#166054" opacity="0.72"/>
+  <path d="M380 102L442 186L380 164L318 186Z" fill="#065F46" opacity="0.45"/>
+
+  <!-- Snow cap on crown -->
+  <path d="M380 62L398 98C388 103 372 103 362 98Z" fill="#F5F5F3" opacity="0.9"/>
+
+  <!-- Gold & cobalt sweeping garlands -->
+  <path d="M336 144C364 156 396 150 422 132" stroke="url(#ribbonGold)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M312 198C354 176 398 164 446 174" stroke="url(#ribbonCobalt)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M306 218C354 205 406 204 456 218" stroke="url(#ribbonGold)" stroke-width="2.4" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- Tree ornaments & specular highlights -->
+  <g>
+    <circle cx="358" cy="122" r="6" fill="#E11D48"/><circle cx="356" cy="120" r="1.6" fill="#FFE4E6"/>
+    <circle cx="404" cy="146" r="6.5" fill="#F5C451"/><circle cx="402" cy="144" r="1.8" fill="#FEF9C3"/>
+    <circle cx="342" cy="176" r="6" fill="#315EFB"/><circle cx="340" cy="174" r="1.6" fill="#DBEAFE"/>
+    <circle cx="422" cy="190" r="6" fill="#E11D48"/><circle cx="420" cy="188" r="1.6" fill="#FFE4E6"/>
+    <circle cx="380" cy="198" r="5.5" fill="#10B981"/><circle cx="378.5" cy="196.5" r="1.4" fill="#D1FAE5"/>
+    <circle cx="328" cy="212" r="4.8" fill="#F5C451"/><circle cx="326.8" cy="210.8" r="1.2" fill="#FEF9C3"/>
+    <circle cx="436" cy="214" r="4.8" fill="#60A5FA"/><circle cx="434.8" cy="212.8" r="1.2" fill="#EFF6FF"/>
+  </g>
+  <!-- Warm fairy micro-lights on tree -->
+  <g fill="#FEF08A">
+    <circle cx="372" cy="152" r="2.2"/><circle cx="394" cy="148" r="2"/>
+    <circle cx="360" cy="172" r="2"/><circle cx="402" cy="172" r="2.2"/>
+    <circle cx="352" cy="206" r="2"/><circle cx="408" cy="206" r="2"/>
+  </g>
+
+  <!-- Glowing 4-point topper star -->
+  <path d="M380 28L386 48L406 54L386 60L380 80L374 60L354 54L374 48Z" fill="#FDE68A"/>
+  <circle cx="380" cy="54" r="4" fill="#FFFFFF"/>
+
+  <!-- Foreground snow drift & gifts -->
+  <path d="M0 232 Q 190 212 380 226 T 760 224 V 280 H 0 Z" fill="url(#snowRidgeFront)"/>
+  <path d="M292 228 Q 380 214 468 228 Q 380 238 292 228 Z" fill="#F5F5F3" fill-opacity="0.16"/>
+
+  <!-- Crimson gift box -->
+  <rect x="314" y="210" width="28" height="24" rx="3.5" fill="#BE123C"/>
+  <rect x="325.5" y="210" width="5" height="24" fill="#FDE68A"/>
+  <rect x="314" y="219.5" width="28" height="4.5" fill="#FDE68A"/>
+  <path d="M324 210C319 204 328 202 328 210C328 202 337 204 332 210" stroke="#FDE68A" stroke-width="2" fill="none"/>
+
+  <!-- Cobalt gift box -->
+  <rect x="418" y="214" width="26" height="21" rx="3.5" fill="#315EFB"/>
+  <rect x="429" y="214" width="4.5" height="21" fill="#F5F5F3"/>
+  <rect x="418" y="222" width="26" height="4" fill="#F5F5F3"/>
+  <path d="M427.5 214C423 208 431 206.5 431 214C431 206.5 439 208 434.5 214" stroke="#F5F5F3" stroke-width="1.8" fill="none"/>
+
+  <!-- Tiny gold mini gift -->
+  <rect x="348" y="222" width="16" height="14" rx="2.5" fill="#D97706"/>
+  <rect x="354.5" y="222" width="3" height="14" fill="#FEF9C3"/>
+
+  <!-- Gentle crisp snowflakes across banner -->
+  <g fill="#F5F5F3">
+    <circle cx="84" cy="112" r="2" opacity="0.55"/>
+    <circle cx="174" cy="86" r="1.6" opacity="0.6"/>
+    <circle cx="268" cy="118" r="2.2" opacity="0.5"/>
+    <circle cx="298" cy="82" r="1.5" opacity="0.65"/>
+    <circle cx="468" cy="92" r="2" opacity="0.55"/>
+    <circle cx="516" cy="136" r="1.6" opacity="0.5"/>
+    <circle cx="598" cy="118" r="2.2" opacity="0.55"/>
+    <circle cx="696" cy="88" r="1.8" opacity="0.6"/>
+  </g>
+
+  <!-- Seamless fade into card surface (#121318) -->
+  <rect width="760" height="280" fill="url(#bottomFade)"/>
+</svg>
+

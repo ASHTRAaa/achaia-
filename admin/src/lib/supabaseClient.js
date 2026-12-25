@@ -19,8 +19,12 @@ export const ADMIN_USERS_TABLE = "admin_users";
 export const JOB_ROLES_TABLE = "job_roles";
 export const APPLICATIONS_TABLE = "job_applications";
 export const BLOG_POSTS_TABLE = "blog_posts";
+export const EXPERIENCES_TABLE = "experiences";
+export const EXPERIENCE_SETTINGS_TABLE = "experience_settings";
+export const EXPERIENCE_ASSETS_TABLE = "experience_assets";
 export const CV_BUCKET = "cv-uploads";
 export const BLOG_IMAGES_BUCKET = "blog-images";
+export const EXPERIENCE_ASSETS_BUCKET = "experience-assets";
 
 export const MAIN_SITE_URL = (
   import.meta.env.VITE_MAIN_SITE_URL || "https://www.achaialabs.tech"

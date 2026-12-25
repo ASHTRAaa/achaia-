@@ -5,6 +5,9 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import Applications from "./pages/Applications";
 import BlogPostEditor from "./pages/BlogPostEditor";
 import Blogs from "./pages/Blogs";
+import ExperienceAssets from "./pages/ExperienceAssets";
+import ExperienceEditor from "./pages/ExperienceEditor";
+import ExperienceStudio from "./pages/ExperienceStudio";
 import JobEditor from "./pages/JobEditor";
 import Jobs from "./pages/Jobs";
 import Login from "./pages/Login";
@@ -38,6 +41,10 @@ function ProtectedRoutes() {
         <Route path="blogs" element={<Blogs />} />
         <Route path="blogs/new" element={<BlogPostEditor />} />
         <Route path="blogs/:id" element={<BlogPostEditor />} />
+        <Route path="experiences" element={<ExperienceStudio />} />
+        <Route path="experiences/new" element={<ExperienceEditor />} />
+        <Route path="experiences/assets" element={<ExperienceAssets />} />
+        <Route path="experiences/:id" element={<ExperienceEditor />} />
         <Route path="media" element={<MediaLibrary />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

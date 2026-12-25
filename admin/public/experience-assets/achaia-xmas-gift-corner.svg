@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" role="img" aria-label="Achaia Geometric Holiday Pine and Gifts">
+  <defs>
+    <linearGradient id="pineBack" x1="65" y1="28" x2="65" y2="154" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </linearGradient>
+    <linearGradient id="pineFront" x1="108" y1="62" x2="108" y2="154" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <!-- Background pine -->
+  <path d="M62 30L106 154H18L62 30Z" fill="url(#pineBack)" stroke="rgba(245,245,243,0.14)" stroke-width="1.2"/>
+  <path d="M62 30L74 64C66 66 58 66 50 64L62 30Z" fill="#F5F5F3" fill-opacity="0.78"/>
+  <!-- Cobalt Achaia pine -->
+  <path d="M108 62L148 154H68L108 62Z" fill="url(#pineFront)" stroke="rgba(245,245,243,0.18)" stroke-width="1.2"/>
+  <path d="M108 62L120 90C112 92 104 92 96 90L108 62Z" fill="#F5F5F3" fill-opacity="0.82"/>
+  <!-- Gold ornaments -->
+  <circle cx="58" cy="96" r="4" fill="#F5C451"/>
+  <circle cx="72" cy="122" r="3.5" fill="#E11D48"/>
+  <circle cx="102" cy="112" r="4" fill="#FDE68A"/>
+  <circle cx="118" cy="132" r="3.5" fill="#315EFB"/>
+  <!-- Wrapped gifts -->
+  <rect x="26" y="138" width="24" height="22" rx="3" fill="#E11D48"/>
+  <rect x="36" y="138" width="4" height="22" fill="#FDE68A"/>
+  <rect x="26" y="147" width="24" height="3.5" fill="#FDE68A"/>
+  <rect x="128" y="134" width="28" height="26" rx="3" fill="#315EFB"/>
+  <rect x="140" y="134" width="4" height="26" fill="#F5F5F3"/>
+  <rect x="128" y="145" width="28" height="3.5" fill="#F5F5F3"/>
+  <!-- Snow base -->
+  <path d="M10 162C42 153 138 153 170 162C146 170 34 170 10 162Z" fill="#F5F5F3" fill-opacity="0.2"/>
+</svg>

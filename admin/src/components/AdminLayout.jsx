@@ -9,6 +9,7 @@ import {
   LogOut,
   Menu,
   PanelLeftClose,
+  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -17,6 +18,7 @@ import { CAREERS_SITE_URL, MAIN_SITE_URL } from "../lib/supabaseClient";
 
 const MAIN_NAV = [
   { to: "/", label: "Overview", icon: LayoutGrid, end: true },
+  { to: "/experiences", label: "Experience Studio", icon: Sparkles },
   { to: "/jobs", label: "Job Roles", icon: Briefcase },
   { to: "/applications", label: "Applications", icon: Users },
   { to: "/blogs", label: "Blog Posts", icon: FileText },
