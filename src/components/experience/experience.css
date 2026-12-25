@@ -1,0 +1,212 @@
+/* Lightweight CSS animations for Achaia Labs Experience Studio */
+/* Zero audio, GPU-composited transforms & opacity only */
+
+@keyframes achaia-exp-sparkle {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.08) rotate(14deg);
+  }
+}
+
+@keyframes achaia-exp-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes achaia-exp-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes achaia-exp-sway {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes achaia-exp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.achaia-exp-sparkle {
+  animation: achaia-exp-sparkle 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.achaia-exp-float {
+  animation: achaia-exp-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.achaia-exp-pulse {
+  animation: achaia-exp-pulse 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.achaia-exp-sway {
+  animation: achaia-exp-sway 4s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.achaia-exp-spin {
+  animation: achaia-exp-spin 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes achaia-exp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes achaia-exp-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.achaia-exp-fade-in {
+  animation: achaia-exp-fade-in 0.24s ease-out both;
+}
+
+.achaia-exp-modal-in {
+  animation: achaia-exp-modal-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes achaia-exp-burst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 40px), var(--ty, -40px), 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.achaia-exp-burst {
+  animation: achaia-exp-burst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes achaia-exp-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.achaia-exp-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.achaia-exp-shimmer:hover::after {
+  animation: achaia-exp-shimmer 0.75s ease-out;
+}
+
+@keyframes achaia-exp-bulb {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* Occasional graceful Santa flyby: visible ~28% of cycle, rests off-screen ~72% */
+@keyframes achaia-exp-sleigh {
+  0% {
+    transform: translate3d(-320px, 24px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.95;
+  }
+  15% {
+    transform: translate3d(48vw, -14px, 0) rotate(2deg);
+    opacity: 0.95;
+  }
+  26% {
+    opacity: 0.95;
+  }
+  29% {
+    transform: translate3d(calc(100vw + 320px), -28px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 320px), -28px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+.achaia-exp-bulb {
+  animation: achaia-exp-bulb 3s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.achaia-exp-sleigh {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  animation: achaia-exp-sleigh 42s linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achaia-exp-sparkle,
+  .achaia-exp-float,
+  .achaia-exp-pulse,
+  .achaia-exp-sway,
+  .achaia-exp-spin,
+  .achaia-exp-bulb,
+  .achaia-exp-sleigh,
+  .achaia-exp-fade-in,
+  .achaia-exp-modal-in,
+  .achaia-exp-burst,
+  .achaia-exp-shimmer::after {
+    animation: none !important;
+  }
+}
+

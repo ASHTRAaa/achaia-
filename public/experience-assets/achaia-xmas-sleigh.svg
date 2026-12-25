@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" fill="none" role="img" aria-label="Santa Sleigh Silhouette">
+  <defs>
+    <linearGradient id="trailGold" x1="0" y1="68" x2="115" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5C451" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="sleighBody" x1="78" y1="36" x2="164" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Golden stardust trail -->
+  <path d="M6 72C34 78 66 74 96 66" stroke="url(#trailGold)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+  <circle cx="32" cy="60" r="2" fill="#FDE68A" fill-opacity="0.65"/>
+  <circle cx="52" cy="76" r="1.7" fill="#FDE68A" fill-opacity="0.5"/>
+  <circle cx="70" cy="54" r="1.5" fill="#93C5FD" fill-opacity="0.65"/>
+
+  <!-- Sleigh runner -->
+  <path d="M74 82C94 90 132 90 156 80C166 76 170 68 164 62" stroke="#F5C451" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M98 84V74M136 82V72" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Gift sack inside sleigh -->
+  <circle cx="102" cy="56" r="13" fill="#315EFB"/>
+  <path d="M94 46L102 38L110 46" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Sleigh body -->
+  <path d="M84 54H118C124 54 128 64 138 64H158C164 64 166 74 156 76H94C84 76 78 66 84 54Z" fill="url(#sleighBody)" stroke="#FDE68A" stroke-width="1.2"/>
+
+  <!-- Minimalist geometric Santa silhouette -->
+  <circle cx="127" cy="41" r="7" fill="#FDE68A"/>
+  <path d="M119 39C121 30 131 28 138 35C134 36 125 36 119 39Z" fill="#E11D48"/>
+  <circle cx="139" cy="35" r="2.4" fill="#F5F5F3"/>
+  <path d="M117 57C119 47 133 47 138 57H117Z" fill="#E11D48"/>
+  <path d="M123 44C126 48 131 48 133 44" stroke="#F5F5F3" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Reins -->
+  <path d="M137 54C164 56 184 50 202 44" stroke="#F5C451" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8"/>
+
+  <!-- Sleek Reindeer 1 -->
+  <g transform="translate(194, 34)">
+    <path d="M6 26C10 18 28 16 38 22L44 10L50 12L44 26L48 38" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 26L8 40M28 24L34 40" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M46 10L52 2M46 10L41 1M48 6L55 5" stroke="#F5C451" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Lead Reindeer (Rudolph glow!) -->
+  <g transform="translate(254, 28)">
+    <path d="M6 26C10 18 28 16 38 22L44 10L50 12L44 26L48 38" stroke="#F5F5F3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 26L8 40M28 24L34 40" stroke="#F5F5F3" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M46 10L52 2M46 10L41 1M48 6L55 5" stroke="#F5C451" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="52" cy="13" r="3.4" fill="#FB7185"/>
+    <circle cx="52" cy="13" r="6.5" fill="#E11D48" fill-opacity="0.35"/>
+  </g>
+</svg>
+
